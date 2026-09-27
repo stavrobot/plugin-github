@@ -1,6 +1,7 @@
 {
   "name": "github",
   "description": "Run GitHub CLI commands.",
+  "summary": "Run GitHub CLI commands",
   "config": {
     "github_token": {
       "description": "GitHub personal access token used to authenticate gh CLI commands.",
