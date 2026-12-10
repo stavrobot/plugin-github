@@ -1,12 +1,18 @@
 {
   "name": "run_command",
-  "description": "Run an arbitrary gh CLI command. Every call needs the owner's approval before it runs, even a read-only one such as issue list: a call that is waiting does not run and returns a message that tells you to wait for the approval. The owner may allow the tool for a time instead, so a later call can run without waiting.",
+  "description": "Run a gh CLI command. Every call needs the owner's approval before it runs, even a read-only one such as issue list: a call that is waiting does not run and returns a message that tells you to wait for the approval. Approval is granted per top-level command: the owner approves the value of \"command\" (for example \"repo\"), which covers every subcommand of it. The owner may allow a command for a time instead, so a later call with the same command can run without waiting.",
   "entrypoint": "run.py",
-  "approval": {},
+  "approval": {
+    "parameter": "command"
+  },
   "parameters": {
     "command": {
       "type": "string",
-      "description": "The gh subcommand and arguments to run (e.g. \"issue list -R owner/repo\"). Do not include the \"gh\" prefix."
+      "description": "The top-level gh command to run, and nothing else, e.g. \"repo\". Do not include the \"gh\" prefix and do not include any arguments or subcommands; put those in \"arguments\" instead."
+    },
+    "arguments": {
+      "type": "string",
+      "description": "The subcommand and arguments to pass to the top-level command (e.g. \"list --limit 5\"). Optional; leave it empty or omit it when the command takes no arguments. Do not include the top-level command itself here."
     }
   }
 }
